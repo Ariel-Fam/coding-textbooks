@@ -132,7 +132,7 @@ export default function Home() {
                   Books
                 </dt>
                 <dd className="mt-1 text-3xl font-bold text-black sm:text-4xl">
-                  14
+                  15
                 </dd>
               </div>
               <div>
@@ -140,7 +140,7 @@ export default function Home() {
                   Pages
                 </dt>
                 <dd className="mt-1 text-3xl font-bold text-black sm:text-4xl">
-                  1,436
+                  1,529
                 </dd>
               </div>
               <div>
@@ -148,7 +148,7 @@ export default function Home() {
                   Chapters
                 </dt>
                 <dd className="mt-1 text-3xl font-bold text-black sm:text-4xl">
-                  199
+                  213
                 </dd>
               </div>
             </dl>
