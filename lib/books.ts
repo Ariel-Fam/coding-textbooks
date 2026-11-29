@@ -249,4 +249,21 @@ export const BOOKS: Book[] = [
     cover: "/covers/vanilla-js-css-tailwind.jpg",
     sizeMb: "1.7 MB",
   },
+  {
+    number: 15,
+    slug: "python-llm",
+    title: "The Complete Python + LLMs & Agents Textbook",
+    description:
+      "Build Chatbots, RAG Systems & Agentic systems - This is a tutorial on how to use Ai programatically",
+    pages: 93,
+    chapters: 14,
+    level: "Intermediate",
+    category: "Python",
+    accent: "#B45309",
+    topics: ["Chatbot", "RAG Systems", "Agentic Systems", "Langchain"],
+    pdf: "/books/python-llms-agents-textbook.pdf",
+    cover: "/covers/python-llms-agents.jpg",
+    sizeMb: "1.2 MB",
+  },
+  
 ];
