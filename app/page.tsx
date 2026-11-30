@@ -4,7 +4,7 @@ import { useMemo, useState, useRef } from "react";
 import Image from "next/image";
 import { BOOKS, CATEGORIES, type Book } from "@/lib/books";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 
 function BookCard({ book }: { book: Book }) {
 
