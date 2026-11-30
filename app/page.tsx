@@ -1,82 +1,115 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import Image from "next/image";
 import { BOOKS, CATEGORIES, type Book } from "@/lib/books";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 function BookCard({ book }: { book: Book }) {
+
+
+  const root =  useRef<HTMLDivElement>(null)
+
+
+  useGSAP(() => {
+
+
+    gsap.fromTo("#card", {y:500, ease: "none", rotationY: 0, rotateX: 0, rotateZ: 0} , { rotateZ: 360,rotateX: 360,rotateY: 360, y: 0, 
+      duration: 4, 
+      ease: "none",
+      ScrollTrigger: {
+        trigger: "#main",
+        start: "top 85%",
+        toggleActions: "play none none reverse",
+        scrub: true,
+      
+  
+      }
+    
+    }, 
+      
+      )
+
+
+  }, {scope: root})
+
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-lg hover:scale-105">
-      <div className="h-1.5 w-full" style={{ backgroundColor: book.accent }} />
-      <div className="relative aspect-[3/2] w-full overflow-hidden bg-neutral-100">
-        <Image
-          src={book.cover}
-          alt={`Cover of ${book.title}`}
-          width={1920}
-          height={1280}
-          className="h-full w-full object-cover"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-2">
-          <span
-            className="rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase"
-            style={{ backgroundColor: book.accent }}
-          >
-            Book {book.number}
-          </span>
-          <span className="rounded-full border border-neutral-300 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600">
-            {book.category}
-          </span>
+
+    <div id="main" ref={root}>
+
+      <article id="card" className="flex flex-col overflow-hidden rounded-xl border border-black border-3 bg-white shadow-sm transition-shadow hover:shadow-lg hover:scale-105">
+        <div className="h-1.5 w-full" style={{ backgroundColor: book.accent }} />
+        <div className="relative aspect-[3/2] w-full overflow-hidden bg-neutral-100">
+          <Image
+            src={book.cover}
+            alt={`Cover of ${book.title}`}
+            width={1920}
+            height={1280}
+            className="h-full w-full object-cover"
+          />
         </div>
-        <h3 className="mt-3 text-lg leading-snug font-bold text-black">
-          {book.title}
-        </h3>
-        <p className="mt-2 text-sm leading-6 text-neutral-600">
-          {book.description}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {book.topics.map((topic) => (
+        <div className="flex flex-1 flex-col p-5">
+          <div className="flex items-center gap-2">
             <span
-              key={topic}
-              className="rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700"
+              className="rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase"
+              style={{ backgroundColor: book.accent }}
             >
-              {topic}
+              Book {book.number}
             </span>
-          ))}
+            <span className="rounded-full border border-neutral-300 px-2.5 py-0.5 text-[11px] font-medium text-neutral-600">
+              {book.category}
+            </span>
+          </div>
+          <h3 className="mt-3 text-lg leading-snug font-bold text-black">
+            {book.title}
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-neutral-600">
+            {book.description}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {book.topics.map((topic) => (
+              <span
+                key={topic}
+                className="rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700"
+              >
+                {topic}
+              </span>
+            ))}
+          </div>
+          <dl className="mt-4 flex items-center gap-4 border-t border-neutral-100 pt-4 text-xs text-neutral-600">
+            <div>
+              <dt className="sr-only">Pages</dt>
+              <dd>
+                <span className="font-bold text-black">{book.pages}</span> pages
+              </dd>
+            </div>
+            <div>
+              <dt className="sr-only">Chapters</dt>
+              <dd>
+                <span className="font-bold text-black">{book.chapters}</span>{" "}
+                chapters
+              </dd>
+            </div>
+            <div>
+              <dt className="sr-only">Level</dt>
+              <dd>{book.level}</dd>
+            </div>
+            <div className="ml-auto">
+              <dt className="sr-only">File size</dt>
+              <dd>PDF · {book.sizeMb}</dd>
+            </div>
+          </dl>
+          <a
+            href={book.pdf}
+            download
+            className="mt-4 flex h-11 items-center justify-center rounded-lg bg-black text-sm font-semibold text-white transition-opacity hover:opacity-85 hover:bg-amber-500 hover:scale-105"
+          >
+            Download PDF
+          </a>
         </div>
-        <dl className="mt-4 flex items-center gap-4 border-t border-neutral-100 pt-4 text-xs text-neutral-600">
-          <div>
-            <dt className="sr-only">Pages</dt>
-            <dd>
-              <span className="font-bold text-black">{book.pages}</span> pages
-            </dd>
-          </div>
-          <div>
-            <dt className="sr-only">Chapters</dt>
-            <dd>
-              <span className="font-bold text-black">{book.chapters}</span>{" "}
-              chapters
-            </dd>
-          </div>
-          <div>
-            <dt className="sr-only">Level</dt>
-            <dd>{book.level}</dd>
-          </div>
-          <div className="ml-auto">
-            <dt className="sr-only">File size</dt>
-            <dd>PDF · {book.sizeMb}</dd>
-          </div>
-        </dl>
-        <a
-          href={book.pdf}
-          download
-          className="mt-4 flex h-11 items-center justify-center rounded-lg bg-black text-sm font-semibold text-white transition-opacity hover:opacity-85 hover:bg-amber-500 hover:scale-105"
-        >
-          Download PDF
-        </a>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }
 
@@ -114,7 +147,7 @@ export default function Home() {
               Learn to build. Ship real apps.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-black">
-              Fourteen textbooks, one shared project. Go from your first Python
+              Fifteen textbooks, one shared project. Go from your first Python
               script to a deployed, full-stack app — Next.js, Python, TypeScript,
               Tailwind, Docker, Streamlit, Flet, and more.
             </p>
